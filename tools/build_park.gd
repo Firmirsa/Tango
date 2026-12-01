@@ -278,16 +278,16 @@ func _build_world() -> void:
 	own(plateau, world)
 
 	# Flaques qui reflètent les lampadaires (shader de reflet d'écran)
-	for pd in [[Vector2(640, 2), 150.0], [Vector2(2050, 2), 120.0], [Vector2(4250, -2), 170.0]]:
+	for pd in [[Vector2(700, 1), 260.0], [Vector2(2080, 1), 200.0], [Vector2(4300, -3), 280.0]]:
 		var puddle := ColorRect.new()
 		puddle.name = "Puddle%d" % int(pd[0].x)
-		puddle.size = Vector2(pd[1], 16)
+		puddle.size = Vector2(pd[1], 26)
 		puddle.position = pd[0] - Vector2(pd[1] * 0.5, 0)
 		puddle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var pm := ShaderMaterial.new()
 		pm.shader = load("res://shaders/puddle.gdshader")
 		puddle.material = pm
-		puddle.z_index = 6
+		puddle.z_index = 9
 		own(puddle, world)
 
 	# Limites invisibles
