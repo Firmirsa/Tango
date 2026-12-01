@@ -8,10 +8,10 @@ extends CanvasLayer
 @export var bloom_threshold := 0.5
 @export var vignette := 0.55
 @export var grain := 0.045
-@export var contrast := 1.06
+@export var contrast := 1.1
 @export var saturation := 0.9
 @export var exposure := 1.0
-@export var highlight_tint := Color(1.0, 0.96, 0.9, 1.0)
+@export var highlight_tint := Color(1.0, 0.95, 0.86, 1.0)
 @export var shadow_tint := Color("#0B0D12")
 
 var rect: ColorRect

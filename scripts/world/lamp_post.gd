@@ -26,7 +26,7 @@ extends Node2D
 		light_color = v
 		_rebuild()
 @export var energy := 1.7
-@export var light_radius := 560.0:
+@export var light_radius := 640.0:
 	set(v):
 		light_radius = v
 		_rebuild()

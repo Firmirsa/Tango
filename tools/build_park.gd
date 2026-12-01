@@ -81,10 +81,10 @@ func _build_sky() -> void:
 	m.set_shader_parameter("top_color", SKY.darkened(0.45))
 	m.set_shader_parameter("horizon_color", SKY.lerp(MIST, 0.75))
 	m.set_shader_parameter("glow_color", LAMP)
-	m.set_shader_parameter("glow_strength", 0.16)
-	m.set_shader_parameter("horizon", 0.66)
+	m.set_shader_parameter("glow_strength", 0.32)
+	m.set_shader_parameter("horizon", 0.7)
 	m.set_shader_parameter("moon_color", MIST.lightened(0.35))
-	m.set_shader_parameter("moon_pos", Vector2(0.73, 0.2))
+	m.set_shader_parameter("moon_pos", Vector2(0.78, 0.16))
 	m.set_shader_parameter("cloud_color", SKY.darkened(0.2))
 	m.set_shader_parameter("cloud_amount", 0.4)
 	rect.material = m
@@ -152,7 +152,7 @@ func _build_parallax() -> void:
 
 	# Couche 3 : arbres moyens.
 	var p3 := _parallax("P3_Trees", 0.3)
-	_layer(p3, "Trees", SilhouetteLayer.Kind.TREES, tone(0.48), 0.3, 10, Vector2(260, 430), 150, 31)
+	_layer(p3, "Trees", SilhouetteLayer.Kind.TREES, tone(0.48), 0.3, 10, Vector2(220, 380), 230, 31)
 	_layer(p3, "Bushes", SilhouetteLayer.Kind.BUSHES, tone(0.48), 0.3, 14, Vector2(40, 90), 90, 32)
 	_fog(p3, "Fog3", 0.3, -500, 300, 0.42, 0.72, 0.2, MIST)
 
@@ -182,7 +182,7 @@ func _build_parallax() -> void:
 
 	# Couche 4 : grands arbres proches.
 	var p4 := _parallax("P4_BigTrees", 0.55)
-	_layer(p4, "Trees", SilhouetteLayer.Kind.TREES, tone(0.3), 0.55, 30, Vector2(380, 560), 340, 41)
+	_layer(p4, "Trees", SilhouetteLayer.Kind.TREES, tone(0.3), 0.55, 30, Vector2(420, 600), 560, 41)
 	_layer(p4, "Bushes", SilhouetteLayer.Kind.BUSHES, tone(0.3), 0.55, 34, Vector2(50, 120), 120, 42)
 	_fog(p4, "Fog4", 0.55, -300, 300, 0.32, 0.8, 0.14, MIST)
 
@@ -276,6 +276,19 @@ func _build_world() -> void:
 		Vector2(2300, 10), Vector2(2300, -205), Vector2(3280, -205), Vector2(3340, -198),
 		Vector2(3720, -8), Vector2(3790, 10)]), true, tone(0.05), Terrain.Pattern.STONE, true)
 	own(plateau, world)
+
+	# Flaques qui reflètent les lampadaires (shader de reflet d'écran)
+	for pd in [[Vector2(640, 2), 150.0], [Vector2(2050, 2), 120.0], [Vector2(4250, -2), 170.0]]:
+		var puddle := ColorRect.new()
+		puddle.name = "Puddle%d" % int(pd[0].x)
+		puddle.size = Vector2(pd[1], 16)
+		puddle.position = pd[0] - Vector2(pd[1] * 0.5, 0)
+		puddle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var pm := ShaderMaterial.new()
+		pm.shader = load("res://shaders/puddle.gdshader")
+		puddle.material = pm
+		puddle.z_index = 6
+		own(puddle, world)
 
 	# Limites invisibles
 	for b in [[-260.0, "WallLeft"], [5060.0, "WallRight"]]:

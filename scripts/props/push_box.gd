@@ -83,9 +83,19 @@ func push(dx: float) -> float:
 func _draw() -> void:
 	var r := Rect2(-size.x * 0.5, -size.y, size.x, size.y)
 	draw_rect(r, color)
-	# Planches + croisillon : ça se lit comme une caisse en bois, même en silhouette.
-	var inset := 5.0
-	draw_rect(Rect2(r.position + Vector2(inset, inset), r.size - Vector2(inset, inset) * 2), plank_color, false, 2.0)
-	draw_line(r.position + Vector2(inset, inset), r.end - Vector2(inset, inset), plank_color, 3.0)
-	draw_line(Vector2(r.position.x + inset, r.end.y - inset), Vector2(r.end.x - inset, r.position.y + inset), plank_color, 3.0)
+	# Planches horizontales (jours entre les lattes) : une vraie caisse en bois
+	var plank_h := size.y / 4.0
+	for i in range(1, 4):
+		var y := r.position.y + plank_h * i
+		draw_line(Vector2(r.position.x + 3, y), Vector2(r.end.x - 3, y), plank_color.darkened(0.4), 2.0)
+	# Montants verticaux aux coins + diagonale de renfort
+	var inset := 6.0
+	draw_rect(Rect2(r.position.x, r.position.y, inset, size.y), plank_color)
+	draw_rect(Rect2(r.end.x - inset, r.position.y, inset, size.y), plank_color)
+	draw_line(Vector2(r.position.x + inset, r.end.y - 3), Vector2(r.end.x - inset, r.position.y + 3), plank_color, 4.0, true)
+	# Clous
+	for p in [Vector2(r.position.x + 3, r.position.y + 5), Vector2(r.end.x - 3, r.position.y + 5),
+			Vector2(r.position.x + 3, r.end.y - 5), Vector2(r.end.x - 3, r.end.y - 5)]:
+		draw_circle(p, 1.2, rim_color)
+	# Arête du dessus éclairée par le ciel
 	draw_line(r.position, Vector2(r.end.x, r.position.y), rim_color, 2.0)

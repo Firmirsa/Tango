@@ -54,6 +54,9 @@ func shot(n: String) -> void:
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(out_dir.path_join(n + ".png"))
 	_log("shot " + n)
+	# Mode --only : on quitte dès que la dernière capture demandée est prise.
+	if only.size() > 0 and n.substr(0, 2) == only[only.size() - 1]:
+		get_tree().quit()
 
 
 ## On simule de vrais événements d'entrée (comme un clavier) plutôt que
