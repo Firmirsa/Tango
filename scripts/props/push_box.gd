@@ -1,0 +1,91 @@
+## Caisse qu'on peut pousser / tirer.
+##
+## C'est un CharacterBody2D (et pas un RigidBody2D) : on contrôle son
+## mouvement nous-mêmes, c'est plus précis et plus "lourd" qu'une caisse
+## physique qui rebondit. Elle tombe quand même avec la gravité.
+@tool
+class_name PushBox
+extends CharacterBody2D
+
+@export var size := Vector2(64, 58):
+	set(v):
+		size = v
+		_rebuild()
+@export var color := Color("#0B0D12")
+@export var plank_color := Color(0.1, 0.11, 0.15, 1.0)
+@export var rim_color := Color(0.17, 0.19, 0.25, 1.0)
+@export var gravity := 1800.0
+
+var _shape: CollisionShape2D
+var _scrape_t := 0.0
+var _audio: AudioStreamPlayer2D
+var moving_speed := 0.0
+
+
+func _ready() -> void:
+	collision_layer = 4      # calque "props"
+	collision_mask = 1 | 4   # collisionne avec le monde et les autres props (pas la fille)
+	light_mask = 3
+	_rebuild()
+	if not Engine.is_editor_hint():
+		var stream := load("res://assets/audio/box_scrape.wav") if ResourceLoader.exists("res://assets/audio/box_scrape.wav") else null
+		if stream:
+			_audio = AudioStreamPlayer2D.new()
+			_audio.stream = stream
+			_audio.volume_db = -14.0
+			add_child(_audio)
+
+
+func _rebuild() -> void:
+	if not is_inside_tree():
+		return
+	if _shape == null:
+		_shape = get_node_or_null("AutoShape")
+	if _shape == null:
+		_shape = CollisionShape2D.new()
+		_shape.name = "AutoShape"
+		add_child(_shape)
+	var rect := RectangleShape2D.new()
+	rect.size = size
+	_shape.shape = rect
+	_shape.position = Vector2(0, -size.y * 0.5)
+	queue_redraw()
+
+
+func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	if not is_on_floor():
+		velocity.y = minf(velocity.y + gravity * delta, 1200.0)
+	else:
+		velocity.y = 0.0
+	velocity.x = 0.0
+	move_and_slide()
+	# Son de raclement quand elle bouge.
+	if _audio:
+		if absf(moving_speed) > 5.0 and not _audio.playing:
+			_audio.play()
+		elif absf(moving_speed) <= 5.0 and _audio.playing:
+			_audio.stop()
+	moving_speed = move_toward(moving_speed, 0.0, 600.0 * delta)
+
+
+## Déplace la caisse horizontalement de `dx` pixels. Renvoie le déplacement réel
+## (plus petit si elle bute contre un mur).
+func push(dx: float) -> float:
+	var before := global_position.x
+	var col := move_and_collide(Vector2(dx, 0))
+	var moved := global_position.x - before
+	moving_speed = moved / get_physics_process_delta_time()
+	return moved
+
+
+func _draw() -> void:
+	var r := Rect2(-size.x * 0.5, -size.y, size.x, size.y)
+	draw_rect(r, color)
+	# Planches + croisillon : ça se lit comme une caisse en bois, même en silhouette.
+	var inset := 5.0
+	draw_rect(Rect2(r.position + Vector2(inset, inset), r.size - Vector2(inset, inset) * 2), plank_color, false, 2.0)
+	draw_line(r.position + Vector2(inset, inset), r.end - Vector2(inset, inset), plank_color, 3.0)
+	draw_line(Vector2(r.position.x + inset, r.end.y - inset), Vector2(r.end.x - inset, r.position.y + inset), plank_color, 3.0)
+	draw_line(r.position, Vector2(r.end.x, r.position.y), rim_color, 2.0)
