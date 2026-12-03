@@ -563,3 +563,6 @@ func _play_sfx(n: String, vol_db: float) -> void:
 func _on_footstep(strength: float) -> void:
 	if state == State.GROUND or state == State.PUSH:
 		_play_sfx("step", lerpf(-22.0, -10.0, strength))
+		# La médaille du collier tinte doucement quand elle court.
+		if has_collar and strength > 0.8 and randf() < 0.3:
+			Sfx.play_at(self, "bell", carry_point(), -30.0, randf_range(1.0, 1.15))
