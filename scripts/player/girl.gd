@@ -14,7 +14,7 @@
 class_name Girl
 extends CharacterBody2D
 
-enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, CUTSCENE }
+enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, ACTION, CUTSCENE }
 
 @export_group("Déplacement")
 @export var run_speed := 185.0
@@ -40,6 +40,9 @@ enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, CUTSCENE }
 @export_group("Pousser")
 @export var push_speed := 62.0
 @export var pull_speed := 52.0
+@export_group("Lancer")
+@export var throw_velocity := Vector2(430, -360)
+@export var pickup_reach := 38.0
 @export_group("")
 @export var has_collar := true:
 	set(v):
@@ -65,6 +68,13 @@ var _sfx := {}
 var _shadow: Sprite2D
 
 signal landed(impact: float)
+signal threw(item: Node2D)
+signal picked_up(kind: String)
+
+var held: Node2D = null          ## objet tenu (la balle)
+var _action_t := 0.0
+var _action_fire := 0.0          ## moment où l'action "agit" (lâcher, attraper)
+var _action_cb: Callable
 
 
 func _ready() -> void:
@@ -90,7 +100,8 @@ func _physics_process(delta: float) -> void:
 	_ledge_cooldown = maxf(_ledge_cooldown - delta, 0.0)
 	if Input.is_action_just_pressed("jump"):
 		_buffer = jump_buffer
-
+	if Input.is_action_just_pressed("grab") and state == State.GROUND and is_on_floor():
+		_try_interact()
 
 	match state:
 		State.GROUND, State.AIR:
@@ -103,6 +114,8 @@ func _physics_process(delta: float) -> void:
 			_state_push(delta)
 		State.LAND_HARD:
 			_state_land_hard(delta)
+		State.ACTION:
+			_state_action(delta)
 		State.CUTSCENE:
 			velocity.x = move_toward(velocity.x, 0.0, ground_decel * delta)
 			velocity.y = minf(velocity.y + gravity_down * delta, max_fall)
@@ -388,6 +401,89 @@ func _state_push(delta: float) -> void:
 func _end_push() -> void:
 	_box = null
 	state = State.GROUND if is_on_floor() else State.AIR
+
+
+# =============================================================================
+# RAMASSER / LANCER
+# =============================================================================
+## Point où un objet tenu est accroché (la main avant).
+func carry_point() -> Vector2:
+	return rig.hand_position()
+
+
+func _nearest_pickup(reach: float) -> Node2D:
+	var best: Node2D = null
+	var best_d := reach
+	for n in get_tree().get_nodes_in_group("pickup"):
+		if n == held or not n.can_be_picked():
+			continue
+		var d: float = (n.global_position - global_position).length()
+		# On privilégie ce qui est devant elle, au sol.
+		if d < best_d and absf(n.global_position.y - global_position.y) < 30.0:
+			best = n
+			best_d = d
+	return best
+
+
+func _try_interact() -> bool:
+	if held:
+		_start_action("throw", 0.42, 0.17, _release_throw)
+		return true
+	var item := _nearest_pickup(pickup_reach)
+	if item:
+		facing = signf(item.global_position.x - global_position.x) if absf(item.global_position.x - global_position.x) > 2.0 else facing
+		_start_action("pickup", 0.5, 0.24, _grab_item.bind(item))
+		return true
+	return false
+
+
+func _start_action(anim_name: String, duration: float, fire_at: float, cb: Callable) -> void:
+	state = State.ACTION
+	_action_t = 0.0
+	_action_fire = fire_at
+	_action_cb = cb
+	velocity.x *= 0.3
+	rig.play(anim_name, 1.0, 0.08)
+	_action_end = duration
+
+
+var _action_end := 0.0
+
+
+func _state_action(delta: float) -> void:
+	var before := _action_t
+	_action_t += delta
+	if before < _action_fire and _action_t >= _action_fire and _action_cb.is_valid():
+		_action_cb.call()
+	velocity.x = move_toward(velocity.x, 0.0, ground_decel * delta)
+	velocity.y = minf(velocity.y + gravity_down * delta, max_fall)
+	move_and_slide()
+	if _action_t >= _action_end:
+		state = State.GROUND
+
+
+func _grab_item(item: Node2D) -> void:
+	if not is_instance_valid(item) or not item.can_be_picked():
+		return
+	var kind: String = item.pickup_kind()
+	if kind == "ball":
+		item.pick(self)
+		held = item
+	elif kind == "collar":
+		has_collar = true
+		item.queue_free()
+	_play_sfx("grab", -10.0)
+	picked_up.emit(kind)
+
+
+func _release_throw() -> void:
+	if held == null:
+		return
+	var item := held
+	held = null
+	item.release(Vector2(throw_velocity.x * facing, throw_velocity.y) + Vector2(velocity.x * 0.5, 0))
+	_play_sfx("jump", -14.0)
+	threw.emit(item)
 
 
 # =============================================================================

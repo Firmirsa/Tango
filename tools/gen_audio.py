@@ -114,7 +114,63 @@ def lamp_hum(seconds: float = 4.0) -> np.ndarray:
     return norm(x, 0.3)
 
 
+# Jappement de Tango (aigu, court) / aboiement joyeux
+def bark(pitch: float = 520.0, dur: float = 0.18, yelp: bool = False) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = pitch * (1.0 + (0.6 if yelp else 0.25) * np.sin(np.pi * t / dur)) * (1.0 - (0.35 if yelp else 0.1) * t / dur)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(phase) + 0.5 * np.sin(2 * phase) + 0.25 * np.sin(3 * phase)
+    x += 0.35 * lowpass(rng.standard_normal(n), 0.4)
+    return norm(x * env(n, 0.005, dur * (0.5 if yelp else 0.35)), 0.8)
+
+
+def door_slam() -> np.ndarray:
+    n = int(SR * 0.5)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * 55 * t) * env(n, 0.001, 0.07)
+    metal = sum(np.sin(2 * np.pi * f * t) for f in (310, 470, 830)) * env(n, 0.001, 0.05) * 0.3
+    click = lowpass(rng.standard_normal(n), 0.6) * env(n, 0.0005, 0.012)
+    return norm(body + metal + click, 0.9)
+
+
+# Moteur de camionnette : grondement grave avec harmoniques et irrégularités
+def engine(seconds: float = 6.0) -> np.ndarray:
+    n = int(SR * seconds)
+    t = np.arange(n) / SR
+    rpm = 32 + 10 * np.clip((t - 0.6) / 1.2, 0, 1) + 2 * np.sin(2 * np.pi * 0.7 * t)
+    phase = 2 * np.pi * np.cumsum(rpm) / SR
+    x = np.sign(np.sin(phase)) * 0.3 + np.sin(phase) + 0.5 * np.sin(2 * phase) + 0.3 * np.sin(3.01 * phase)
+    x = lowpass(x, 0.08) + 0.15 * lowpass(rng.standard_normal(n), 0.05)
+    fade = np.ones(n)
+    fade[: int(SR * 0.3)] = np.linspace(0, 1, int(SR * 0.3))
+    return norm(x * fade, 0.8)
+
+
+def ball_bounce() -> np.ndarray:
+    n = int(SR * 0.12)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 180 * t * (1 - t * 2)) * env(n, 0.001, 0.025)
+    x += lowpass(rng.standard_normal(n), 0.3) * env(n, 0.0005, 0.01) * 0.5
+    return norm(x, 0.6)
+
+
+# Clochette du collier : tintement métallique (partiels inharmoniques)
+def bell() -> np.ndarray:
+    n = int(SR * 1.2)
+    t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in
+            ((2100, 1.0, 0.35), (3350, 0.5, 0.2), (5200, 0.3, 0.12), (1250, 0.25, 0.5)))
+    return norm(x * env(n, 0.001, 10.0), 0.5)
+
+
 if __name__ == "__main__":
+    save("bark", bark())
+    save("yelp", bark(760.0, 0.32, True))
+    save("door_slam", door_slam())
+    save("engine", engine())
+    save("ball_bounce", ball_bounce())
+    save("bell", bell())
     save("wind_loop", wind_loop())
     for i in range(4):
         save(f"step_{i}", step(i))

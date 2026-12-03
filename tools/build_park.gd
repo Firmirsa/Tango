@@ -26,10 +26,23 @@ func own(n: Node, parent: Node) -> Node:
 	return n
 
 
+## Deux scènes sortent de ce builder, avec le même décor :
+## - park_prototype.tscn : bac à sable de déplacement
+## - prologue.tscn       : le vrai prologue (balle, enlèvement, collier)
+var prologue_mode := false
+
+
 func _ready() -> void:
+	for mode in [false, true]:
+		prologue_mode = mode
+		_build_scene()
+	get_tree().quit()
+
+
+func _build_scene() -> void:
 	scene_root = Node2D.new()
-	scene_root.name = "ParkPrototype"
-	scene_root.set_script(load("res://scripts/world/park_level.gd"))
+	scene_root.name = "Prologue" if prologue_mode else "ParkPrototype"
+	scene_root.set_script(load("res://scripts/levels/prologue.gd" if prologue_mode else "res://scripts/world/park_level.gd"))
 
 	_build_sky()
 	_build_parallax()
@@ -41,14 +54,14 @@ func _ready() -> void:
 	post.set_script(load("res://scripts/fx/post_fx.gd"))
 	own(post, scene_root)
 
+	var path := "res://scenes/levels/prologue.tscn" if prologue_mode else "res://scenes/levels/park_prototype.tscn"
 	var packed := PackedScene.new()
 	var err := packed.pack(scene_root)
 	if err != OK:
 		push_error("pack failed")
-	err = ResourceSaver.save(packed, "res://scenes/levels/park_prototype.tscn")
-	print("Saved park: ", error_string(err))
-	_strip_null_params("res://scenes/levels/park_prototype.tscn")
-	get_tree().quit()
+	err = ResourceSaver.save(packed, path)
+	print("Saved ", path, ": ", error_string(err))
+	_strip_null_params(path)
 
 
 ## Le moteur sans rendu (headless) écrit "= null" pour les paramètres de shader
@@ -330,6 +343,13 @@ func _build_world() -> void:
 	dog.position = Vector2(380, 0)
 	own(dog, world)
 	dog.follow_target_path = dog.get_path_to(girl)
+
+	if prologue_mode:
+		# La balle, au pied de la fille au début
+		var ball := Ball.new()
+		ball.name = "Ball"
+		ball.position = Vector2(345, -6)
+		own(ball, world)
 
 	# Brume au ras du sol, devant tout le décor (mais légère).
 	# Elle descend aussi devant le sol : les herbes noires du premier plan se

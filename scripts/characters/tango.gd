@@ -30,6 +30,9 @@ var _sniff_time := 0.0
 var _next_sniff := 6.0
 var _ahead_side := 1.0
 var _stuck := 0.0
+var held: Node2D = null
+var _bark_cd := 4.0
+var _bark_t := 0.0
 
 signal fetched(item: Node2D)
 
@@ -63,17 +66,25 @@ func _physics_process(delta: float) -> void:
 				global_position = target.global_position + Vector2(-_ahead_side * 400.0, -40.0)
 				reset_physics_interpolation()
 		State.FETCH:
-			if is_instance_valid(fetch_target):
+			if not is_instance_valid(fetch_target) or not fetch_target.visible:
+				state = State.FOLLOW
+			else:
 				var d := fetch_target.global_position.x - global_position.x
-				want_speed = signf(d) * run_speed
-				if absf(d) < 14.0:
+				var near_ground := absf(fetch_target.global_position.y - global_position.y) < 24.0
+				# Il attend sous la balle si elle est encore en l'air.
+				want_speed = signf(d) * run_speed if absf(d) > 10.0 else 0.0
+				if absf(d) < 16.0 and near_ground and fetch_target.can_be_picked():
+					fetch_target.pick(self)
+					held = fetch_target
 					fetched.emit(fetch_target)
 					state = State.RETURN
 		State.RETURN:
 			var d := target.global_position.x - global_position.x
-			want_speed = signf(d) * run_speed
-			if absf(d) < 50.0:
+			want_speed = signf(d) * (run_speed if absf(d) > 140.0 else trot_speed)
+			if absf(d) < 46.0:
+				_drop_held()
 				state = State.FOLLOW
+				_idle_time = 2.0
 		State.CUTSCENE:
 			pass
 
@@ -101,6 +112,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_idle(delta: float) -> void:
+	# Une balle qui traîne près de la fille ? Il aboie pour qu'elle la lance.
+	_bark_cd -= delta
+	if _bark_cd <= 0.0:
+		for b in get_tree().get_nodes_in_group("pickup"):
+			if b is Ball and b.can_be_picked() and b.global_position.distance_to(target.global_position) < 120.0:
+				bark()
+				break
+		_bark_cd = randf_range(4.0, 7.0)
 	if _idle_time > 3.5:
 		state = State.SIT
 	elif _idle_time > 1.0:
@@ -113,6 +132,20 @@ func _update_idle(delta: float) -> void:
 				state = State.FOLLOW
 
 
+## Point d'accroche d'un objet porté (la balle dans la gueule).
+func carry_point() -> Vector2:
+	return rig.mouth_position()
+
+
+func _drop_held() -> void:
+	if held == null:
+		return
+	var b := held
+	held = null
+	b.release(Vector2(-facing * 30.0, -80.0))   # lâchée devant la fille
+	rig.excitement = 1.0
+
+
 func fetch(item: Node2D) -> void:
 	fetch_target = item
 	state = State.FETCH
@@ -121,6 +154,9 @@ func fetch(item: Node2D) -> void:
 func _animate() -> void:
 	rig.facing = facing
 	rig.body_velocity = velocity
+	if _bark_t > 0.0:
+		_bark_t -= get_physics_process_delta_time()
+		return
 	var sp := absf(velocity.x)
 	if not is_on_floor():
 		rig.play("jump")
@@ -142,4 +178,6 @@ func _animate() -> void:
 
 
 func bark() -> void:
-	rig.play("bark")
+	_bark_t = 0.5
+	rig.anim.play("bark")
+	Sfx.play_at(self, "bark", global_position + Vector2(facing * 20, -20), -8.0, randf_range(0.95, 1.1))

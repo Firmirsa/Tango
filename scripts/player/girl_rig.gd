@@ -649,6 +649,25 @@ func _build_animations() -> void:
 			"ArmB": 0.05, "ForeB": -0.12, "feet": {"F": [Vector2(4.5, 0), 0.0], "B": [Vector2(-3.5, 0), 0.0]}}],
 	]))
 
+	# --- Lancer (bras avant : armé derrière, puis fouetté vers l'avant-haut) ---
+	lib.add_animation("throw", _keyed("throw", 0.42, false, [
+		[0.0, {"hip_pos": Vector2(0, -HIP_H + 1), "feet": {"F": [Vector2(6, 0), 0.0], "B": [Vector2(-6, 0), 0.0]},
+			"Torso": -0.12, "Head": 0.0, "ArmF": 1.4, "ForeF": -0.9, "ArmB": -0.4, "ForeB": -0.4}],
+		[0.17, {"hip_pos": Vector2(0, -HIP_H + 1.5), "feet": {"F": [Vector2(7, 0), 0.0], "B": [Vector2(-6, 0), 0.0]},
+			"Torso": 0.22, "Head": -0.15, "ArmF": -2.3, "ForeF": -0.2, "ArmB": 0.5, "ForeB": -0.3}],
+		[0.42, {"hip_pos": Vector2(0, -HIP_H + 1), "feet": {"F": [Vector2(4.5, 0), 0.0], "B": [Vector2(-3.5, 0), 0.0]},
+			"Torso": 0.04, "Head": 0.0, "ArmF": -0.6, "ForeF": -0.6, "ArmB": 0.1, "ForeB": -0.12}],
+	]))
+	# --- Ramasser (accroupie, la main va au sol) ---
+	lib.add_animation("pickup", _keyed("pickup", 0.5, false, [
+		[0.0, {"hip_pos": Vector2(0, -HIP_H + 1), "feet": {"F": [Vector2(4.5, 0), 0.0], "B": [Vector2(-3.5, 0), 0.0]},
+			"Torso": 0.05, "ArmF": -0.3, "ForeF": -0.8}],
+		[0.24, {"hip_pos": Vector2(-2, -27), "feet": {"F": [Vector2(8, 0), 0.0], "B": [Vector2(-7, 0), 0.35]},
+			"Torso": 0.95, "Head": -0.5, "ArmF": -0.55, "ForeF": -0.25, "ArmB": 0.3, "ForeB": -0.3}],
+		[0.5, {"hip_pos": Vector2(0, -HIP_H + 1), "feet": {"F": [Vector2(4.5, 0), 0.0], "B": [Vector2(-3.5, 0), 0.0]},
+			"Torso": 0.03, "Head": 0.05, "ArmF": -0.3, "ForeF": -1.05, "ArmB": 0.06, "ForeB": -0.12}],
+	]))
+
 	anim.add_animation_library("", lib)
 	anim.playback_default_blend_time = 0.14
 	# Fondus spécifiques
@@ -666,6 +685,13 @@ func play(anim_name: String, speed := 1.0, blend := -1.0) -> void:
 	if anim.current_animation != anim_name:
 		anim.play(anim_name, blend)
 	anim.speed_scale = speed
+
+
+## Position (monde) de la main avant : là où elle tient la balle / le collier.
+func hand_position() -> Vector2:
+	if not _bones.has("ForeF"):
+		return global_position
+	return _bones["ForeF"].to_global(Vector2(1.5, FOREARM + 6.0))
 
 
 func current() -> String:

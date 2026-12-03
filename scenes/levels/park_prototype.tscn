@@ -170,24 +170,24 @@ shader = ExtResource("20_kp17s")
 shader_parameter/strength = 2.5
 shader_parameter/speed = 0.9
 
-[node name="ParkPrototype" type="Node2D" unique_id=1306927242]
+[node name="ParkPrototype" type="Node2D" unique_id=1036289591]
 script = ExtResource("1_qf6yh")
 
-[node name="Sky" type="CanvasLayer" parent="." unique_id=1890521831]
+[node name="Sky" type="CanvasLayer" parent="." unique_id=906515261]
 layer = -100
 
-[node name="SkyGradient" type="ColorRect" parent="Sky" unique_id=58573701]
+[node name="SkyGradient" type="ColorRect" parent="Sky" unique_id=88636223]
 material = SubResource("ShaderMaterial_0hcef")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="P1_City" type="Parallax2D" parent="." unique_id=672826472]
+[node name="P1_City" type="Parallax2D" parent="." unique_id=5517434]
 z_index = -58
 scroll_scale = Vector2(0.06, 0.53)
 
-[node name="City" type="Node2D" parent="P1_City" unique_id=1249735090]
+[node name="City" type="Node2D" parent="P1_City" unique_id=1143252729]
 script = ExtResource("3_b8m65")
 kind = 2
 color = Color(0.4116352, 0.43978924, 0.505822, 1)
@@ -199,7 +199,7 @@ seed = 11
 window_color = Color(0.9098039, 0.72156864, 0.41568628, 0.4)
 window_ratio = 0.05
 
-[node name="Fog1" type="ColorRect" parent="P1_City" unique_id=1915449651]
+[node name="Fog1" type="ColorRect" parent="P1_City" unique_id=1322876056]
 light_mask = 0
 material = SubResource("ShaderMaterial_6bw7g")
 offset_left = -1500.0
@@ -208,11 +208,11 @@ offset_right = 1824.0
 offset_bottom = 300.0
 mouse_filter = 2
 
-[node name="P2_Treeline" type="Parallax2D" parent="." unique_id=1124797967]
+[node name="P2_Treeline" type="Parallax2D" parent="." unique_id=1764476920]
 z_index = -55
 scroll_scale = Vector2(0.14, 0.57)
 
-[node name="Trees" type="Node2D" parent="P2_Treeline" unique_id=980903789]
+[node name="Trees" type="Node2D" parent="P2_Treeline" unique_id=2116963986]
 script = ExtResource("3_b8m65")
 color = Color(0.32735285, 0.3508614, 0.40627593, 1)
 x_range = Vector2(-1500, 2256)
@@ -221,7 +221,7 @@ height = Vector2(150, 250)
 spacing = 70.0
 seed = 21
 
-[node name="Fog2" type="ColorRect" parent="P2_Treeline" unique_id=786416357]
+[node name="Fog2" type="ColorRect" parent="P2_Treeline" unique_id=273706241]
 light_mask = 0
 material = SubResource("ShaderMaterial_e5y60")
 offset_left = -1500.0
@@ -230,11 +230,11 @@ offset_right = 2256.0
 offset_bottom = 300.0
 mouse_filter = 2
 
-[node name="P3_Trees" type="Parallax2D" parent="." unique_id=1266914007]
+[node name="P3_Trees" type="Parallax2D" parent="." unique_id=2099192468]
 z_index = -51
 scroll_scale = Vector2(0.3, 0.65)
 
-[node name="Trees" type="Node2D" parent="P3_Trees" unique_id=1307127368]
+[node name="Trees" type="Node2D" parent="P3_Trees" unique_id=2016453829]
 script = ExtResource("3_b8m65")
 color = Color(0.22803824, 0.24607277, 0.28897524, 1)
 x_range = Vector2(-1500, 3120)
@@ -243,7 +243,7 @@ height = Vector2(220, 380)
 spacing = 230.0
 seed = 31
 
-[node name="Bushes" type="Node2D" parent="P3_Trees" unique_id=1481049540]
+[node name="Bushes" type="Node2D" parent="P3_Trees" unique_id=902394970]
 script = ExtResource("3_b8m65")
 kind = 3
 color = Color(0.22803824, 0.24607277, 0.28897524, 1)
@@ -253,7 +253,7 @@ height = Vector2(40, 90)
 spacing = 90.0
 seed = 32
 
-[node name="Fog3" type="ColorRect" parent="P3_Trees" unique_id=624325960]
+[node name="Fog3" type="ColorRect" parent="P3_Trees" unique_id=1830863643]
 light_mask = 0
 material = SubResource("ShaderMaterial_xh455")
 offset_left = -1500.0
@@ -262,11 +262,11 @@ offset_right = 3120.0
 offset_bottom = 300.0
 mouse_filter = 2
 
-[node name="P35_MoonRays" type="Parallax2D" parent="." unique_id=1605311239]
+[node name="P35_MoonRays" type="Parallax2D" parent="." unique_id=1928465566]
 z_index = -47
 scroll_scale = Vector2(0.42, 0.71)
 
-[node name="Ray-600" type="ColorRect" parent="P35_MoonRays" unique_id=153440506]
+[node name="Ray-600" type="ColorRect" parent="P35_MoonRays" unique_id=1546778820]
 material = SubResource("ShaderMaterial_euk0r")
 offset_left = -600.0
 offset_top = -900.0
@@ -275,7 +275,7 @@ offset_bottom = 200.0
 rotation = -0.32015345
 mouse_filter = 2
 
-[node name="Ray128" type="ColorRect" parent="P35_MoonRays" unique_id=1981051812]
+[node name="Ray128" type="ColorRect" parent="P35_MoonRays" unique_id=806694995]
 material = SubResource("ShaderMaterial_fbj6k")
 offset_left = 128.69861
 offset_top = -900.0
@@ -284,7 +284,7 @@ offset_bottom = 200.0
 rotation = -0.3133657
 mouse_filter = 2
 
-[node name="Ray610" type="ColorRect" parent="P35_MoonRays" unique_id=1144962049]
+[node name="Ray610" type="ColorRect" parent="P35_MoonRays" unique_id=445392116]
 material = SubResource("ShaderMaterial_fvmcp")
 offset_left = 610.8626
 offset_top = -900.0
@@ -293,7 +293,7 @@ offset_bottom = 200.0
 rotation = -0.3655377
 mouse_filter = 2
 
-[node name="Ray1182" type="ColorRect" parent="P35_MoonRays" unique_id=1785351611]
+[node name="Ray1182" type="ColorRect" parent="P35_MoonRays" unique_id=483867702]
 material = SubResource("ShaderMaterial_if4lb")
 offset_left = 1182.394
 offset_top = -900.0
@@ -302,7 +302,7 @@ offset_bottom = 200.0
 rotation = -0.33800587
 mouse_filter = 2
 
-[node name="Ray1994" type="ColorRect" parent="P35_MoonRays" unique_id=166503834]
+[node name="Ray1994" type="ColorRect" parent="P35_MoonRays" unique_id=578255220]
 material = SubResource("ShaderMaterial_yhi4o")
 offset_left = 1994.7881
 offset_top = -900.0
@@ -311,7 +311,7 @@ offset_bottom = 200.0
 rotation = -0.28513303
 mouse_filter = 2
 
-[node name="Ray2656" type="ColorRect" parent="P35_MoonRays" unique_id=1689288330]
+[node name="Ray2656" type="ColorRect" parent="P35_MoonRays" unique_id=1915792732]
 material = SubResource("ShaderMaterial_ghpma")
 offset_left = 2656.7546
 offset_top = -900.0
@@ -320,7 +320,7 @@ offset_bottom = 200.0
 rotation = -0.36544648
 mouse_filter = 2
 
-[node name="Ray3205" type="ColorRect" parent="P35_MoonRays" unique_id=1149543398]
+[node name="Ray3205" type="ColorRect" parent="P35_MoonRays" unique_id=624619018]
 material = SubResource("ShaderMaterial_d3b1o")
 offset_left = 3205.4504
 offset_top = -900.0
@@ -329,11 +329,11 @@ offset_bottom = 200.0
 rotation = -0.30546215
 mouse_filter = 2
 
-[node name="P4_BigTrees" type="Parallax2D" parent="." unique_id=668490593]
+[node name="P4_BigTrees" type="Parallax2D" parent="." unique_id=609574407]
 z_index = -43
 scroll_scale = Vector2(0.55, 0.775)
 
-[node name="Trees" type="Node2D" parent="P4_BigTrees" unique_id=874334242]
+[node name="Trees" type="Node2D" parent="P4_BigTrees" unique_id=1227372496]
 script = ExtResource("3_b8m65")
 color = Color(0.14117138, 0.15441796, 0.18637657, 1)
 x_range = Vector2(-1500, 4470)
@@ -342,7 +342,7 @@ height = Vector2(420, 600)
 spacing = 560.0
 seed = 41
 
-[node name="Bushes" type="Node2D" parent="P4_BigTrees" unique_id=891741688]
+[node name="Bushes" type="Node2D" parent="P4_BigTrees" unique_id=40394545]
 script = ExtResource("3_b8m65")
 kind = 3
 color = Color(0.14117138, 0.15441796, 0.18637657, 1)
@@ -352,7 +352,7 @@ height = Vector2(50, 120)
 spacing = 120.0
 seed = 42
 
-[node name="Fog4" type="ColorRect" parent="P4_BigTrees" unique_id=1868612911]
+[node name="Fog4" type="ColorRect" parent="P4_BigTrees" unique_id=568204581]
 light_mask = 0
 material = SubResource("ShaderMaterial_xodjg")
 offset_left = -1500.0
@@ -361,11 +361,11 @@ offset_right = 4470.0
 offset_bottom = 300.0
 mouse_filter = 2
 
-[node name="P5_Bushes" type="Parallax2D" parent="." unique_id=1590869200]
+[node name="P5_Bushes" type="Parallax2D" parent="." unique_id=863133302]
 z_index = -36
 scroll_scale = Vector2(0.8, 0.9)
 
-[node name="Bushes" type="Node2D" parent="P5_Bushes" unique_id=1083743452]
+[node name="Bushes" type="Node2D" parent="P5_Bushes" unique_id=1695340839]
 script = ExtResource("3_b8m65")
 kind = 3
 color = Color(0.0886748, 0.09902788, 0.124372736, 1)
@@ -375,7 +375,7 @@ height = Vector2(60, 150)
 spacing = 100.0
 seed = 51
 
-[node name="Fog5" type="ColorRect" parent="P5_Bushes" unique_id=804113976]
+[node name="Fog5" type="ColorRect" parent="P5_Bushes" unique_id=542984882]
 light_mask = 0
 material = SubResource("ShaderMaterial_tqy1t")
 offset_left = -1500.0
@@ -384,9 +384,9 @@ offset_right = 5820.0
 offset_bottom = 260.0
 mouse_filter = 2
 
-[node name="World" type="Node2D" parent="." unique_id=644114154]
+[node name="World" type="Node2D" parent="." unique_id=1992479329]
 
-[node name="Hedge61" type="Node2D" parent="World" unique_id=956943153]
+[node name="Hedge61" type="Node2D" parent="World" unique_id=704522779]
 light_mask = 3
 z_index = -6
 script = ExtResource("3_b8m65")
@@ -398,7 +398,7 @@ spacing = 60.0
 seed = 61
 receives_light = true
 
-[node name="Hedge62" type="Node2D" parent="World" unique_id=1886751839]
+[node name="Hedge62" type="Node2D" parent="World" unique_id=1749579549]
 light_mask = 3
 z_index = -6
 script = ExtResource("3_b8m65")
@@ -411,7 +411,7 @@ spacing = 60.0
 seed = 62
 receives_light = true
 
-[node name="Hedge63" type="Node2D" parent="World" unique_id=1394530712]
+[node name="Hedge63" type="Node2D" parent="World" unique_id=2090537187]
 light_mask = 3
 z_index = -6
 script = ExtResource("3_b8m65")
@@ -423,7 +423,7 @@ spacing = 60.0
 seed = 63
 receives_light = true
 
-[node name="BigTree_-60" type="Node2D" parent="World" unique_id=821363863]
+[node name="BigTree_-60" type="Node2D" parent="World" unique_id=613548129]
 z_index = -3
 position = Vector2(-60, 0)
 script = ExtResource("6_wdl0o")
@@ -431,20 +431,20 @@ kind = 6
 tree_height = 1300.0
 seed = 5
 
-[node name="Bench_880" type="Node2D" parent="World" unique_id=431592081]
+[node name="Bench_880" type="Node2D" parent="World" unique_id=1411293952]
 z_index = -3
 position = Vector2(880, 0)
 script = ExtResource("6_wdl0o")
 seed = 1
 
-[node name="Bin_1110" type="Node2D" parent="World" unique_id=1587396757]
+[node name="Bin_1110" type="Node2D" parent="World" unique_id=1713307177]
 z_index = -3
 position = Vector2(1110, 0)
 script = ExtResource("6_wdl0o")
 kind = 1
 seed = 1
 
-[node name="BigTree_3080" type="Node2D" parent="World" unique_id=873502754]
+[node name="BigTree_3080" type="Node2D" parent="World" unique_id=1823423946]
 z_index = -3
 position = Vector2(3080, -205)
 script = ExtResource("6_wdl0o")
@@ -452,54 +452,54 @@ kind = 6
 tree_height = 1200.0
 seed = 9
 
-[node name="Sign_3950" type="Node2D" parent="World" unique_id=1873245280]
+[node name="Sign_3950" type="Node2D" parent="World" unique_id=1319516680]
 z_index = -3
 position = Vector2(3950, 0)
 script = ExtResource("6_wdl0o")
 kind = 4
 seed = 1
 
-[node name="Swing_4560" type="Node2D" parent="World" unique_id=1475472995]
+[node name="Swing_4560" type="Node2D" parent="World" unique_id=252932292]
 z_index = -3
 position = Vector2(4560, 0)
 script = ExtResource("6_wdl0o")
 kind = 5
 seed = 1
 
-[node name="ParkGate" type="Node2D" parent="World" unique_id=441191618]
+[node name="ParkGate" type="Node2D" parent="World" unique_id=1632699307]
 z_index = -3
 position = Vector2(4900, 0)
 script = ExtResource("6_wdl0o")
 kind = 3
 length = 260.0
 
-[node name="LampPost1" type="Node2D" parent="World" unique_id=354279945 instance=ExtResource("7_tb635")]
+[node name="LampPost1" type="Node2D" parent="World" unique_id=300746838 instance=ExtResource("7_tb635")]
 z_index = -1
 position = Vector2(700, 0)
 script = ExtResource("8_hnd57")
 
-[node name="LampPost2" type="Node2D" parent="World" unique_id=1469486147 instance=ExtResource("7_tb635")]
+[node name="LampPost2" type="Node2D" parent="World" unique_id=647143250 instance=ExtResource("7_tb635")]
 z_index = -1
 position = Vector2(2120, 0)
 script = ExtResource("8_hnd57")
 
-[node name="LampPost3" type="Node2D" parent="World" unique_id=72314005 instance=ExtResource("7_tb635")]
+[node name="LampPost3" type="Node2D" parent="World" unique_id=2126563849 instance=ExtResource("7_tb635")]
 z_index = -1
 position = Vector2(2900, -205)
 script = ExtResource("8_hnd57")
 flickering = true
 
-[node name="LampPost4" type="Node2D" parent="World" unique_id=621425263 instance=ExtResource("7_tb635")]
+[node name="LampPost4" type="Node2D" parent="World" unique_id=1629374578 instance=ExtResource("7_tb635")]
 z_index = -1
 position = Vector2(4300, 0)
 script = ExtResource("8_hnd57")
 
-[node name="Ground" type="StaticBody2D" parent="World" unique_id=2045661812]
+[node name="Ground" type="StaticBody2D" parent="World" unique_id=1395852652]
 script = ExtResource("9_22x5m")
 points = PackedVector2Array(-1500, -20, -300, -8, 150, 3, 480, -5, 800, 0, 1250, 0, 2300, 0, 3800, 0, 4300, -4, 4700, 2, 6000, -6)
 fill_color = Color(0.048529327, 0.056669664, 0.07695682, 1)
 
-[node name="LowWall" type="StaticBody2D" parent="World" unique_id=1408596858]
+[node name="LowWall" type="StaticBody2D" parent="World" unique_id=908415263]
 script = ExtResource("9_22x5m")
 points = PackedVector2Array(1250, 10, 1250, -118, 1510, -118, 1510, 10)
 closed = true
@@ -507,14 +507,14 @@ fill_color = Color(0.05186442, 0.06018858, 0.08089591, 1)
 pattern = 1
 grass = false
 
-[node name="Terrace" type="StaticBody2D" parent="World" unique_id=25189385]
+[node name="Terrace" type="StaticBody2D" parent="World" unique_id=1385493937]
 script = ExtResource("9_22x5m")
 points = PackedVector2Array(2300, 10, 2300, -205, 3280, -205, 3340, -198, 3720, -8, 3790, 10)
 closed = true
 fill_color = Color(0.05186442, 0.06018858, 0.08089591, 1)
 pattern = 1
 
-[node name="Puddle700" type="ColorRect" parent="World" unique_id=757274010]
+[node name="Puddle700" type="ColorRect" parent="World" unique_id=696102328]
 z_index = 9
 material = SubResource("ShaderMaterial_nyllx")
 offset_left = 570.0
@@ -523,7 +523,7 @@ offset_right = 830.0
 offset_bottom = 27.0
 mouse_filter = 2
 
-[node name="Puddle2080" type="ColorRect" parent="World" unique_id=1819833000]
+[node name="Puddle2080" type="ColorRect" parent="World" unique_id=999025954]
 z_index = 9
 material = SubResource("ShaderMaterial_wxvs7")
 offset_left = 1980.0
@@ -532,7 +532,7 @@ offset_right = 2180.0
 offset_bottom = 27.0
 mouse_filter = 2
 
-[node name="Puddle4300" type="ColorRect" parent="World" unique_id=725278215]
+[node name="Puddle4300" type="ColorRect" parent="World" unique_id=182764609]
 z_index = 9
 material = SubResource("ShaderMaterial_y7osj")
 offset_left = 4160.0
@@ -541,43 +541,43 @@ offset_right = 4440.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="WallLeft" type="StaticBody2D" parent="World" unique_id=1635120286]
+[node name="WallLeft" type="StaticBody2D" parent="World" unique_id=460311799]
 position = Vector2(-260, -400)
 
-[node name="Shape" type="CollisionShape2D" parent="World/WallLeft" unique_id=1550731189]
+[node name="Shape" type="CollisionShape2D" parent="World/WallLeft" unique_id=483153033]
 shape = SubResource("RectangleShape2D_np3lr")
 
-[node name="WallRight" type="StaticBody2D" parent="World" unique_id=674186939]
+[node name="WallRight" type="StaticBody2D" parent="World" unique_id=320097905]
 position = Vector2(5060, -400)
 
-[node name="Shape" type="CollisionShape2D" parent="World/WallRight" unique_id=2005018449]
+[node name="Shape" type="CollisionShape2D" parent="World/WallRight" unique_id=1801683335]
 shape = SubResource("RectangleShape2D_4ps3i")
 
-[node name="Crate" type="CharacterBody2D" parent="World" unique_id=426336031 instance=ExtResource("11_kmlfk")]
+[node name="Crate" type="CharacterBody2D" parent="World" unique_id=1532657086 instance=ExtResource("11_kmlfk")]
 position = Vector2(1880, 0)
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("12_kdrt2")
 
-[node name="FirefliesA" type="Node2D" parent="World" unique_id=1821907320]
+[node name="FirefliesA" type="Node2D" parent="World" unique_id=1176819725]
 z_index = -2
 position = Vector2(420, -30)
 script = ExtResource("13_l6jx6")
 count = 9
 
-[node name="FirefliesB" type="Node2D" parent="World" unique_id=1119285092]
+[node name="FirefliesB" type="Node2D" parent="World" unique_id=810754692]
 z_index = -2
 position = Vector2(3500, -150)
 script = ExtResource("13_l6jx6")
 count = 9
 
-[node name="FirefliesC" type="Node2D" parent="World" unique_id=842891476]
+[node name="FirefliesC" type="Node2D" parent="World" unique_id=599604645]
 z_index = -2
 position = Vector2(4150, -30)
 script = ExtResource("13_l6jx6")
 count = 9
 
-[node name="Girl" type="CharacterBody2D" parent="World" unique_id=291441612 instance=ExtResource("14_bvmcl")]
+[node name="Girl" type="CharacterBody2D" parent="World" unique_id=1892998523 instance=ExtResource("14_bvmcl")]
 position = Vector2(300, 0)
 collision_layer = 2
 collision_mask = 5
@@ -585,14 +585,14 @@ floor_max_angle = 0.872665
 floor_snap_length = 6.0
 script = ExtResource("15_dk0nr")
 
-[node name="Tango" type="CharacterBody2D" parent="World" unique_id=287374391 instance=ExtResource("16_4t5gy")]
+[node name="Tango" type="CharacterBody2D" parent="World" unique_id=1419768909 instance=ExtResource("16_4t5gy")]
 position = Vector2(380, 0)
 collision_layer = 0
 floor_snap_length = 6.0
 script = ExtResource("17_pmytp")
 follow_target_path = NodePath("../Girl")
 
-[node name="GroundMist" type="ColorRect" parent="World" unique_id=1490002624]
+[node name="GroundMist" type="ColorRect" parent="World" unique_id=1979204819]
 light_mask = 0
 z_index = 8
 material = SubResource("ShaderMaterial_2oawl")
@@ -602,7 +602,7 @@ offset_right = 6900.0
 offset_bottom = 420.0
 mouse_filter = 2
 
-[node name="Camera" type="Camera2D" parent="World" unique_id=65729347]
+[node name="Camera" type="Camera2D" parent="World" unique_id=494232475]
 position = Vector2(300, -120)
 limit_left = -700
 limit_top = -1400
@@ -612,15 +612,15 @@ script = ExtResource("18_1p3rn")
 target_path = NodePath("../Girl")
 base_zoom = 1.25
 
-[node name="AmbientLeaves" type="Node2D" parent="World" unique_id=845867122]
+[node name="AmbientLeaves" type="Node2D" parent="World" unique_id=25660022]
 script = ExtResource("19_usck1")
 leaf_color = Color(0.043137256, 0.050980393, 0.07058824, 1)
 
-[node name="FG_Near" type="Parallax2D" parent="." unique_id=363366398]
+[node name="FG_Near" type="Parallax2D" parent="." unique_id=813043809]
 z_index = 20
 scroll_scale = Vector2(1.3, 1.15)
 
-[node name="TallGrass" type="Node2D" parent="FG_Near" unique_id=1630233650]
+[node name="TallGrass" type="Node2D" parent="FG_Near" unique_id=317933281]
 light_mask = 0
 material = SubResource("ShaderMaterial_8vdk1")
 script = ExtResource("3_b8m65")
@@ -633,5 +633,5 @@ fill_below = 0.0
 seed = 71
 sway = true
 
-[node name="PostFX" type="CanvasLayer" parent="." unique_id=177356765]
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=2099805567]
 script = ExtResource("21_8tfsl")

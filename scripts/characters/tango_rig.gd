@@ -381,6 +381,13 @@ func play(n: String, speed := 1.0) -> void:
 	anim.speed_scale = speed
 
 
+## Position (monde) de la gueule : là où il porte la balle.
+func mouth_position() -> Vector2:
+	if not _bones.has("Jaw"):
+		return global_position
+	return _bones["Jaw"].to_global(Vector2(9.0, 1.5))
+
+
 func current() -> String:
 	return anim.current_animation if anim else ""
 
