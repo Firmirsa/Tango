@@ -73,8 +73,8 @@ func _build() -> void:
 	var arm_f: Bone2D = B.call(torso, "ArmF", Vector2(6, -54))
 	var fore_f: Bone2D = B.call(arm_f, "ForeF", Vector2(0, 30))
 
-	var m := Cutout.material({"shade": 0.45, "rim": 0.9, "rim_width": 0.14, "rim_top": 0.6, "bottom_ao": 0.2}, _rim)
-	var m_knit := Cutout.material({"shade": 0.4, "rim": 0.7, "rim_width": 0.14, "knit": 0.08, "knit_freq": 40.0}, _rim)
+	var m := Cutout.material({"shade": 0.5, "rim": 0.45, "rim_width": 0.1, "rim_top": 0.25, "bottom_ao": 0.25}, _rim)
+	var m_knit := Cutout.material({"shade": 0.45, "rim": 0.4, "rim_width": 0.1, "knit": 0.08, "knit_freq": 40.0}, _rim)
 	var back := C_PARKA.darkened(0.3)
 
 	# Bras arrière, jambe arrière
