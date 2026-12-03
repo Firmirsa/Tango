@@ -53,6 +53,20 @@ static func leaf(size: int = 16) -> ImageTexture:
 	return tex
 
 
+## Trait de pluie : fin, vertical, dégradé (plus visible en bas).
+static func streak(w: int = 2, h: int = 22) -> ImageTexture:
+	var key := "streak_%d_%d" % [w, h]
+	if _cache.has(key):
+		return _cache[key]
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		for x in w:
+			img.set_pixel(x, y, Color(1, 1, 1, pow(float(y) / h, 1.5)))
+	var tex := ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
 ## Matériau additif (la couleur s'ajoute : halos, lucioles, poussière éclairée).
 static func additive_material() -> CanvasItemMaterial:
 	if _cache.has("add_mat"):

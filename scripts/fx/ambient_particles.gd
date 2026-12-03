@@ -80,9 +80,10 @@ func _make_rain() -> void:
 	p.gravity = Vector2(0, 900)
 	p.initial_velocity_min = 900.0
 	p.initial_velocity_max = 1100.0
-	p.scale_amount_min = 1.0
-	p.scale_amount_max = 2.0
-	p.color = Color(Palette.STREET_REFLECT, 0.35)
+	p.texture = FxTextures.streak()
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.2
+	p.color = Color(Palette.STREET_REFLECT.lightened(0.35), 0.4)
 	p.z_index = 10
 	add_child(p)
 	_systems.append(p)

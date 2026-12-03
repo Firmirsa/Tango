@@ -131,20 +131,20 @@ func _parallax() -> void:
 	var p1 := _par("P1_Towers", 0.07)
 	var t := _layer(p1, "Towers", SilhouetteLayer.Kind.CITY, tone(0.78), 0.07, -60, Vector2(120, 300), 90, 101)
 	t.window_color = Color(SODIUM, 0.45)
-	t.window_ratio = 0.08
+	t.window_ratio = 0.04
 	_fog(p1, "Fog1", 0.07, -500, 300, 0.45, 0.7, 0.2)
 	# Pavillons lointains
 	var p2 := _par("P2_Houses", 0.18)
 	var h2 := _layer(p2, "Houses", SilhouetteLayer.Kind.CITY, tone(0.58), 0.18, -20, Vector2(70, 130), 110, 102)
 	h2.window_color = Color(SODIUM, 0.55)
-	h2.window_ratio = 0.05
+	h2.window_ratio = 0.02
 	_layer(p2, "Trees", SilhouetteLayer.Kind.TREES, tone(0.58), 0.18, -10, Vector2(140, 220), 260, 103)
 	_fog(p2, "Fog2", 0.18, -400, 300, 0.4, 0.72, 0.18)
 	# Pavillons proches, arbres de rue
 	var p3 := _par("P3_Street", 0.38)
 	var h3 := _layer(p3, "Houses", SilhouetteLayer.Kind.CITY, tone(0.38), 0.38, 10, Vector2(110, 190), 170, 104)
 	h3.window_color = Color(SODIUM, 0.7)
-	h3.window_ratio = 0.035
+	h3.window_ratio = 0.015
 	_layer(p3, "Trees", SilhouetteLayer.Kind.TREES, tone(0.38), 0.38, 14, Vector2(260, 380), 420, 105)
 	_fog(p3, "Fog3", 0.38, -500, 300, 0.35, 0.78, 0.16)
 	# Haies et clôtures juste derrière l'action
@@ -182,7 +182,7 @@ func _world() -> void:
 	back.spacing = 220
 	back.seed = 107
 	back.window_color = Color(SODIUM, 0.8)
-	back.window_ratio = 0.03
+	back.window_ratio = 0.012
 	back.receives_light = true
 	back.z_index = -8
 	own(back, world)
