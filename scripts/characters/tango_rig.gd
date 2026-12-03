@@ -10,7 +10,7 @@ extends Node2D
 
 signal step
 
-const C_COAT := Color("#16181d")       # noir (jamais pur : on garde du modelé)
+const C_COAT := Color("#22252d")       # noir (jamais pur : on garde du modelé)
 const C_MUZZLE := Color("#5d6170")     # museau grisonnant
 const C_BELLY := Color("#8d8f94")      # ventre gris-blanc
 const C_NOSE := Color("#08090B")
@@ -69,8 +69,8 @@ func _build() -> void:
 	var huf := _bone(body, "HUpF", Vector2(-16, 3))
 	var hlf := _bone(huf, "HLoF", Vector2(0, LEG_U))
 
-	var m_coat := _mat({"shade": 0.35, "rim": 0.85, "rim_width": 0.22, "bottom_ao": 0.0})
-	var m_head := _mat({"shade": 0.3, "rim": 0.8, "rim_width": 0.2, "bottom_ao": 0.0})
+	var m_coat := _mat({"shade": 0.3, "rim": 1.0, "rim_width": 0.3, "bottom_ao": 0.0})
+	var m_head := _mat({"shade": 0.25, "rim": 1.0, "rim_width": 0.28, "bottom_ao": 0.0})
 	var m_flat := _mat({"shade": 0.2, "rim": 0.3, "bottom_ao": 0.0})
 	var back := C_COAT.darkened(0.35)
 
@@ -171,7 +171,7 @@ func _mat(params: Dictionary) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/character.gdshader")
 	# Contre-jour bleuté : c'est lui qui fait lire un chien noir dans la nuit.
-	m.set_shader_parameter("rim_color", Palette.PARK_MIST.lightened(0.45))
+	m.set_shader_parameter("rim_color", Palette.PARK_MIST.lightened(0.7))
 	for k in params:
 		m.set_shader_parameter(k, params[k])
 	return m
