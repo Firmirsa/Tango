@@ -14,6 +14,7 @@ uniform vec4 rim_color : source_color = vec4(0.72, 0.76, 0.84, 1.0);
 uniform float knit = 0.0;            // côtes de tricot (pull)
 uniform float knit_freq = 55.0;
 uniform float sheen = 0.0;           // reflet (cheveux)
+uniform float rim_top = 0.0;         // 1 = liseré aussi sur le bord du HAUT (corps horizontal : chien)
 
 void fragment() {
 	vec3 base = COLOR.rgb;
@@ -37,6 +38,7 @@ void fragment() {
 	}
 	// Liseré de contre-jour sur le bord du dos.
 	float r = (1.0 - smoothstep(0.0, rim_width, u)) * (1.0 - 0.6 * v);
+	r = max(r, rim_top * (1.0 - smoothstep(0.0, rim_width, v)));
 	c = mix(c, rim_color.rgb * max(base.r, 0.35) * 1.4, r * rim);
 	COLOR = vec4(c, COLOR.a);
 }
