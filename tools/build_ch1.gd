@@ -175,7 +175,7 @@ func _world() -> void:
 	var back := SilhouetteLayer.new()
 	back.name = "BackHouses"
 	back.kind = SilhouetteLayer.Kind.CITY
-	back.color = tone(0.12)
+	back.color = tone(0.26)
 	back.x_range = Vector2(-600, LEVEL_W + 600)
 	back.base_y = 0
 	back.height = Vector2(150, 230)
@@ -237,7 +237,7 @@ func _world() -> void:
 	bin.set("look", "bin")
 	bin.set("size", Vector2(52, 74))
 	bin.set("plank_color", tone(0.08))
-	bin.set("rim_color", REFLECT.darkened(0.2))
+	bin.set("rim_color", REFLECT.lightened(0.15))
 	bin.position = Vector2(640, 0)
 	own(bin, world)
 
