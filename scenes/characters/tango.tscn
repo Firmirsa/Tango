@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2tango0dog0001"]
+
+[ext_resource type="Script" path="res://scripts/characters/tango.gd" id="1_tango"]
+[ext_resource type="Script" path="res://scripts/characters/tango_rig.gd" id="2_rig"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dog"]
+radius = 9.0
+height = 52.0
+
+[node name="Tango" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_tango")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_dog")
+
+[node name="Rig" type="Node2D" parent="."]
+z_index = 5
+script = ExtResource("2_rig")

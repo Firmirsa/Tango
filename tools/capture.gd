@@ -27,6 +27,9 @@ func _ready() -> void:
 
 func _log(s: String) -> void:
 	var line := "[%.2f] %s  pos=%s state=%s anim=%s" % [Time.get_ticks_msec() / 1000.0, s, str(girl.global_position.round()), Girl.State.keys()[girl.state], girl.rig.current()]
+	var dog := girl.get_parent().get_node_or_null("Tango")
+	if dog:
+		line += "  tango=%s %s" % [str(dog.global_position.round()), dog.rig.current()]
 	print(line)
 	log_lines.append(line)
 

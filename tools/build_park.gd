@@ -324,6 +324,13 @@ func _build_world() -> void:
 	girl.position = Vector2(300, 0)
 	own(girl, world)
 
+	# Tango, qui trotte autour d'elle
+	var dog: Node2D = load("res://scenes/characters/tango.tscn").instantiate()
+	dog.name = "Tango"
+	dog.position = Vector2(380, 0)
+	own(dog, world)
+	dog.follow_target_path = dog.get_path_to(girl)
+
 	# Brume au ras du sol, devant tout le décor (mais légère).
 	# Elle descend aussi devant le sol : les herbes noires du premier plan se
 	# détachent alors sur un sol légèrement voilé.
