@@ -16,6 +16,7 @@ const COLOR := Color("#b39a62")
 var carrier: Node = null    ## qui la tient (doit avoir carry_point() -> Vector2)
 var _settled_sent := true
 var _bounce_cd := 0.0
+var _pending_velocity = null   ## vitesse à appliquer au prochain pas physique
 
 
 func _ready() -> void:
@@ -27,11 +28,11 @@ func _ready() -> void:
 	contact_monitor = true
 	max_contacts_reported = 2
 	var pm := PhysicsMaterial.new()
-	pm.bounce = 0.55
+	pm.bounce = 0.42
 	pm.friction = 0.7
 	physics_material_override = pm
 	freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
-	linear_damp = 0.15
+	linear_damp = 0.8
 	angular_damp = 1.0
 	var cs := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
@@ -75,10 +76,25 @@ func release(vel: Vector2) -> void:
 		if c is CollisionShape2D:
 			c.set_deferred("disabled", false)
 	freeze = false
-	linear_velocity = vel
-	angular_velocity = vel.x * 0.05
+	launch(vel)
 	_settled_sent = false
 	thrown.emit()
+
+
+## Donne une vitesse à la balle. Juste après un "dégel", modifier
+## linear_velocity directement ne marche pas toujours : le moteur physique
+## écrase la valeur. On passe donc par _integrate_forces, le moment officiel
+## où l'on a le droit de toucher à l'état physique du corps.
+func launch(vel: Vector2) -> void:
+	_pending_velocity = vel
+	sleeping = false
+
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if _pending_velocity != null:
+		state.linear_velocity = _pending_velocity
+		state.angular_velocity = _pending_velocity.x * 0.05
+		_pending_velocity = null
 
 
 func _on_body_entered(_b: Node) -> void:

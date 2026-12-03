@@ -41,7 +41,7 @@ enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, ACTION, CUTSCENE }
 @export var push_speed := 62.0
 @export var pull_speed := 52.0
 @export_group("Lancer")
-@export var throw_velocity := Vector2(430, -360)
+@export var throw_velocity := Vector2(320, -340)
 @export var pickup_reach := 38.0
 @export_group("")
 @export var has_collar := true:

@@ -28,6 +28,8 @@ func _ready() -> void:
 
 func _log(s: String) -> void:
 	var dog: Tango = level.get_node("World/Tango")
+	var b: Ball = level.get_node("World/Ball")
+	s += " ball=%s" % str(b.global_position.round())
 	var line := "[%.1f] %s | girl=%s %s held=%s collar=%s | tango=%s %s | beat=%s" % [
 		Time.get_ticks_msec() / 1000.0, s, str(girl.global_position.round()), Girl.State.keys()[girl.state],
 		girl.held != null, girl.has_collar, str(dog.global_position.round()), Tango.State.keys()[dog.state],

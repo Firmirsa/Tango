@@ -65,7 +65,7 @@ func _abduction() -> void:
 	beat = Beat.ABDUCTION
 	# La balle part loin, vers les buissons : on remplace sa trajectoire.
 	var dx := bush_point.x - ball.global_position.x
-	ball.linear_velocity = Vector2(clampf(dx * 1.05, 380.0, 900.0), -430.0)
+	ball.launch(Vector2(clampf(dx * 1.05, 380.0, 900.0), -430.0))
 	tango.fetch(ball)
 	# On attend que la balle approche des buissons, puis elle "rentre" dans la haie.
 	while ball.global_position.x < bush_point.x - 30.0:
