@@ -649,6 +649,27 @@ func _build_animations() -> void:
 			"ArmB": 0.05, "ForeB": -0.12, "feet": {"F": [Vector2(4.5, 0), 0.0], "B": [Vector2(-3.5, 0), 0.0]}}],
 	]))
 
+	# --- Accroupie / à quatre pattes (cachée) ---
+	var crouch_pose := {"hip_pos": Vector2(-4, -22), "Torso": 1.15, "Head": -0.85,
+		"ArmF": -0.35, "ForeF": 0.1, "ArmB": -0.25, "ForeB": 0.15}
+	lib.add_animation("crouch", _bake("crouch", 3.0, 8, true, func(p):
+		var d := _base_pose()
+		for k in crouch_pose:
+			d[k] = crouch_pose[k]
+		d["hip_pos"] = Vector2(-4, -22 + 0.5 * sin(TAU * p))
+		_apply_legs(d, {"F": [Vector2(4, 0), 0.0], "B": [Vector2(-12, 0), 0.6]})
+		return d))
+	lib.add_animation("crawl", _bake("crawl", 0.9, 12, true, (func(p):
+		var d := _base_pose()
+		for k in crouch_pose:
+			d[k] = crouch_pose[k]
+		var sw := sin(TAU * p)
+		d["hip_pos"] = Vector2(-4, -21 + 0.8 * cos(TAU * 2.0 * p))
+		_apply_legs(d, {"F": [Vector2(3 + 5 * sw, 0), 0.0], "B": [Vector2(-12 - 5 * sw, 0), 0.6]})
+		d["ArmF"] = -0.35 - 0.3 * sw
+		d["ArmB"] = -0.25 + 0.3 * sw
+		return d), [[0.0, 0.3], [0.5, 0.3]]))
+
 	# --- Lancer (bras avant : armé derrière, puis fouetté vers l'avant-haut) ---
 	lib.add_animation("throw", _keyed("throw", 0.42, false, [
 		[0.0, {"hip_pos": Vector2(0, -HIP_H + 1), "feet": {"F": [Vector2(6, 0), 0.0], "B": [Vector2(-6, 0), 0.0]},

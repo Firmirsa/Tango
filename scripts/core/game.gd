@@ -5,6 +5,9 @@
 extends Node
 
 signal player_respawned
+## Un bruit a été fait à `pos`, audible jusqu'à `radius` px (pas de course,
+## réception lourde, caisse qui racle...). Les ennemis l'écoutent.
+signal noise(pos: Vector2, radius: float)
 
 ## Dernier checkpoint atteint (position des pieds de la fille).
 var checkpoint_position := Vector2.ZERO
@@ -52,6 +55,10 @@ func kill_player(player: Node2D) -> void:
 	tw.tween_property(_fade_rect, "color:a", 0.0, 0.6)
 	await tw.finished
 	_busy = false
+
+
+func make_noise(pos: Vector2, radius: float) -> void:
+	noise.emit(pos, radius)
 
 
 ## Fondu simple (utile pour les cinématiques).

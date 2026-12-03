@@ -162,9 +162,9 @@ func _end_prologue() -> void:
 	girl.set_cutscene(true)
 	await Game.fade_to(1.0, 2.0)
 	await _wait(1.0)
-	# Chapitre 1 pas encore construit : on relance le prologue.
-	get_tree().reload_current_scene()
-	Game.fade_to(0.0, 1.0)
+	# Enchaînement : chapitre 1, les rues.
+	get_tree().change_scene_to_file("res://scenes/levels/chapter1.tscn")
+	Game.fade_to(0.0, 1.5)
 
 
 func _wait(t: float) -> void:

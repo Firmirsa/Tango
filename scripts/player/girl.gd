@@ -14,7 +14,7 @@
 class_name Girl
 extends CharacterBody2D
 
-enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, ACTION, CUTSCENE }
+enum State { GROUND, AIR, HANG, CLIMB, PUSH, LAND_HARD, ACTION, HIDE, CUTSCENE }
 
 @export_group("Déplacement")
 @export var run_speed := 185.0
@@ -72,6 +72,9 @@ signal threw(item: Node2D)
 signal picked_up(kind: String)
 
 var held: Node2D = null          ## objet tenu (la balle)
+## Cachée (sous une voiture, dans l'ombre d'une cachette) : invisible pour les ennemis.
+var is_hidden := false
+var _hide_zone: Node = null
 var _action_t := 0.0
 var _action_fire := 0.0          ## moment où l'action "agit" (lâcher, attraper)
 var _action_cb: Callable
@@ -116,6 +119,8 @@ func _physics_process(delta: float) -> void:
 			_state_land_hard(delta)
 		State.ACTION:
 			_state_action(delta)
+		State.HIDE:
+			_state_hide(delta)
 		State.CUTSCENE:
 			velocity.x = move_toward(velocity.x, 0.0, ground_decel * delta)
 			velocity.y = minf(velocity.y + gravity_down * delta, max_fall)
@@ -198,6 +203,8 @@ func _state_move(delta: float) -> void:
 		_try_ledge_grab()
 	elif state == State.GROUND:
 		_try_start_push()
+		if Input.is_action_just_pressed("move_down"):
+			_try_hide()
 
 
 func _jump() -> void:
@@ -220,6 +227,7 @@ func _on_land() -> void:
 		velocity.x *= 0.2
 		rig.play("land_hard", 1.0, 0.04)
 		_play_sfx("land", -2.0)
+		Game.make_noise(global_position, 520.0)
 	else:
 		state = State.GROUND
 		if impact > 250.0:
@@ -404,6 +412,45 @@ func _end_push() -> void:
 
 
 # =============================================================================
+# SE CACHER (sous une voiture, derrière un abri...)
+# =============================================================================
+func _zone_at(pos: Vector2) -> Node:
+	for z in get_tree().get_nodes_in_group("hide_zone"):
+		if z.contains(pos):
+			return z
+	return null
+
+
+func _try_hide() -> void:
+	var z := _zone_at(global_position)
+	if z == null:
+		return
+	_hide_zone = z
+	state = State.HIDE
+	is_hidden = true
+	velocity.x = 0.0
+	rig.play("crouch", 1.0, 0.15)
+	_play_sfx("grab", -16.0)
+
+
+func _state_hide(delta: float) -> void:
+	# Elle peut ramper doucement sous l'abri ; si elle en sort, elle se relève.
+	var dir := signf(input_x) if absf(input_x) > 0.3 else 0.0
+	velocity.x = move_toward(velocity.x, dir * 38.0, 400.0 * delta)
+	velocity.y = minf(velocity.y + gravity_down * delta, max_fall)
+	if dir != 0.0:
+		facing = dir
+	move_and_slide()
+	rig.play("crawl" if absf(velocity.x) > 5.0 else "crouch", maxf(absf(velocity.x) / 38.0, 0.4))
+	var still_inside: bool = _hide_zone != null and _hide_zone.contains(global_position)
+	if Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("jump") or not still_inside:
+		is_hidden = false
+		_hide_zone = null
+		state = State.GROUND
+		_buffer = 0.0
+
+
+# =============================================================================
 # RAMASSER / LANCER
 # =============================================================================
 ## Point où un objet tenu est accroché (la main avant).
@@ -517,6 +564,8 @@ func _update_animation() -> void:
 # DIVERS
 # =============================================================================
 func respawn_at(pos: Vector2) -> void:
+	is_hidden = false
+	_hide_zone = null
 	global_position = pos
 	velocity = Vector2.ZERO
 	state = State.GROUND
@@ -563,6 +612,8 @@ func _play_sfx(n: String, vol_db: float) -> void:
 func _on_footstep(strength: float) -> void:
 	if state == State.GROUND or state == State.PUSH:
 		_play_sfx("step", lerpf(-22.0, -10.0, strength))
+		# Courir fait du bruit ; marcher (Shift) est presque silencieux.
+		Game.make_noise(global_position, lerpf(50.0, 300.0, strength))
 		# La médaille du collier tinte doucement quand elle court.
 		if has_collar and strength > 0.8 and randf() < 0.3:
 			Sfx.play_at(self, "bell", carry_point(), -30.0, randf_range(1.0, 1.15))

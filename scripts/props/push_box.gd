@@ -15,6 +15,11 @@ extends CharacterBody2D
 @export var plank_color := Color(0.1, 0.11, 0.15, 1.0)
 @export var rim_color := Color(0.17, 0.19, 0.25, 1.0)
 @export var gravity := 1800.0
+## "crate" : caisse en bois ; "bin" : poubelle à roulettes (chapitre 1)
+@export_enum("crate", "bin") var look := "crate":
+	set(v):
+		look = v
+		queue_redraw()
 
 var _shape: CollisionShape2D
 var _scrape_t := 0.0
@@ -82,6 +87,9 @@ func push(dx: float) -> float:
 
 func _draw() -> void:
 	var r := Rect2(-size.x * 0.5, -size.y, size.x, size.y)
+	if look == "bin":
+		_draw_bin(r)
+		return
 	draw_rect(r, color)
 	# Planches horizontales (jours entre les lattes) : une vraie caisse en bois
 	var plank_h := size.y / 4.0
@@ -99,3 +107,18 @@ func _draw() -> void:
 		draw_circle(p, 1.2, rim_color)
 	# Arête du dessus éclairée par le ciel
 	draw_line(r.position, Vector2(r.end.x, r.position.y), rim_color, 2.0)
+
+
+func _draw_bin(r: Rect2) -> void:
+	# Poubelle à roulettes : cuve légèrement évasée, couvercle, poignée, roue
+	var body := PackedVector2Array([Vector2(r.position.x + 4, r.end.y - 6), Vector2(r.position.x, r.position.y + 8),
+		Vector2(r.end.x, r.position.y + 8), Vector2(r.end.x - 4, r.end.y - 6)])
+	draw_colored_polygon(body, color)
+	draw_rect(Rect2(r.position.x - 3, r.position.y + 2, r.size.x + 6, 7), color)     # couvercle
+	draw_line(Vector2(r.position.x - 3, r.position.y + 2), Vector2(r.end.x + 3, r.position.y + 2), rim_color, 2.0)
+	draw_rect(Rect2(r.position.x - 7, r.position.y + 10, 5, 6), color)               # poignée
+	for i in range(1, 4):
+		var y := r.position.y + 8 + (r.size.y - 14) * i / 4.0
+		draw_line(Vector2(r.position.x + 3, y), Vector2(r.end.x - 3, y), plank_color, 1.2)
+	draw_circle(Vector2(r.position.x + 9, r.end.y - 6), 6, color.darkened(0.3))      # roue
+	draw_circle(Vector2(r.position.x + 9, r.end.y - 6), 2, rim_color)

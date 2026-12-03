@@ -164,7 +164,46 @@ def bell() -> np.ndarray:
     return norm(x * env(n, 0.001, 10.0), 0.5)
 
 
+# Radio des Rabatteurs : grésillement + bips, bande étroite
+def radio() -> np.ndarray:
+    n = int(SR * 0.9)
+    t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    band = lowpass(noise, 0.35) - lowpass(noise, 0.08)
+    gate = (np.sin(2 * np.pi * 11 * t) > -0.2).astype(float) * 0.7 + 0.3
+    chirp = np.sin(2 * np.pi * 1400 * t) * ((t > 0.05) & (t < 0.12)) * 0.5
+    x = band * gate * env(n, 0.01, 0.45) + chirp
+    return norm(x, 0.6)
+
+
+# Pas de botte lourde (grave + crissement)
+def boot_step() -> np.ndarray:
+    n = int(SR * 0.25)
+    t = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * 60 * t) * env(n, 0.002, 0.05)
+    grit = lowpass(rng.standard_normal(n), 0.4) * env(n, 0.001, 0.03)
+    return norm(thud + 0.6 * grit, 0.8)
+
+
+# Pluie : bruit doux + gouttes, boucle
+def rain_loop(seconds: float = 8.0) -> np.ndarray:
+    n = int(SR * seconds)
+    x = lowpass(rng.standard_normal(n), 0.25) * 0.35
+    drops = np.zeros(n)
+    for _ in range(int(seconds * 90)):
+        i = rng.integers(0, n - 2000)
+        k = np.arange(800)
+        drops[i:i + 800] += np.sin(2 * np.pi * rng.uniform(1500, 4000) * k / SR) * np.exp(-k / 120.0) * rng.uniform(0.05, 0.25)
+    x = norm(x + drops, 0.5)
+    fade = SR
+    x[-fade:] = x[-fade:] * np.linspace(1, 0, fade) + x[:fade] * np.linspace(0, 1, fade)
+    return x[fade:] if False else x
+
+
 if __name__ == "__main__":
+    save("rain_loop", rain_loop())
+    save("radio", radio())
+    save("boot_step", boot_step())
     save("bark", bark())
     save("yelp", bark(760.0, 0.32, True))
     save("door_slam", door_slam())

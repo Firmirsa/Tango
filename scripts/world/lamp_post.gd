@@ -37,6 +37,11 @@ extends Node2D
 @export var post_color := Color("#0B0D12")
 ## Le rayon est aussi une zone de danger (utilisé plus tard par les ennemis).
 @export var danger_zone := false
+## "park" : lampadaire à crosse ; "street" : grand poteau de rue avec bras droit.
+@export_enum("park", "street") var style := "park":
+	set(v):
+		style = v
+		_rebuild()
 
 var light: PointLight2D
 var _cone: ColorRect
@@ -53,6 +58,8 @@ func _ready() -> void:
 
 
 func lamp_position() -> Vector2:
+	if style == "street":
+		return Vector2(arm_length, -post_height + 4.0)
 	return Vector2(arm_length, -post_height + 10.0)
 
 
@@ -190,6 +197,15 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var c := post_color
 	var h := post_height
+	if style == "street":
+		# Poteau de rue : fût droit, bras horizontal, tête de lampe plate
+		draw_colored_polygon(PackedVector2Array([Vector2(-7, 2), Vector2(-5, -20), Vector2(5, -20), Vector2(7, 2)]), c)
+		draw_colored_polygon(PackedVector2Array([Vector2(-4, -20), Vector2(-2.5, -h), Vector2(2.5, -h), Vector2(4, -20)]), c)
+		draw_line(Vector2(0, -h + 2), Vector2(arm_length, -h + 2), c, 4.0)
+		draw_line(Vector2(0, -h + 26), Vector2(arm_length * 0.45, -h + 3), c, 2.0)
+		var hp := lamp_position()
+		draw_colored_polygon(PackedVector2Array([hp + Vector2(-16, -8), hp + Vector2(16, -8), hp + Vector2(13, 1), hp + Vector2(-13, 1)]), c)
+		return
 	# Socle
 	draw_colored_polygon(PackedVector2Array([Vector2(-9, 2), Vector2(-7, -14), Vector2(7, -14), Vector2(9, 2)]), c)
 	# Fût légèrement conique
