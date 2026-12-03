@@ -103,19 +103,25 @@ func _abduction() -> void:
 	Sfx.play_at(self, "door_slam", bush_point + Vector2(160, 0), -6.0, 0.92)
 	await _wait(0.7)
 
-	# La camionnette démarre derrière la haie : phares + moteur qui s'éloignent.
+	# La camionnette démarre derrière la haie. Ses phares s'allument face à
+	# elle (éblouissement), balaient la haie, puis la camionnette s'en va.
 	var lights := Headlights.new()
 	lights.z_index = -5
-	lights.direction = 1.0
+	lights.direction = -1.0
+	lights.beam_length = 1050.0
+	lights.beam_width = 260.0
 	$World.add_child(lights)
-	lights.global_position = bush_point + Vector2(120, -18)
+	lights.global_position = bush_point + Vector2(150, -22)
+	lights.rotation = 0.12
 	lights.intensity = 0.0
 	var engine := Sfx.play_at(self, "engine", lights.global_position, -6.0, 1.0, 2600.0)
 	var lt := create_tween()
-	lt.tween_property(lights, "intensity", 1.0, 0.4)
-	lt.tween_interval(0.6)
-	lt.tween_property(lights, "global_position:x", bush_point.x + 1500.0, 3.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	lt.parallel().tween_property(lights, "intensity", 0.0, 1.2).set_delay(2.4)
+	lt.tween_property(lights, "intensity", 1.0, 0.25)
+	lt.tween_property(lights, "rotation", -0.08, 1.6).set_trans(Tween.TRANS_SINE)
+	# Elle s'en va : les phares se détournent et s'éteignent en s'éloignant.
+	lt.tween_property(lights, "rotation", -0.6, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	lt.parallel().tween_property(lights, "global_position:x", bush_point.x + 900.0, 3.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	lt.parallel().tween_property(lights, "intensity", 0.0, 1.6).set_delay(0.8)
 	cam.shake(2.5)
 	while lt.is_running():
 		if is_instance_valid(engine):
