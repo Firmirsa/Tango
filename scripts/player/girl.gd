@@ -130,6 +130,9 @@ func _physics_process(delta: float) -> void:
 	rig.set_facing(facing)
 	_update_animation()
 	_update_shadow()
+	# Cachée : elle passe dans l'ombre (repère visuel clair, sans interface).
+	var k := 0.42 if is_hidden else 1.0
+	rig.modulate = rig.modulate.lerp(Color(k, k, k * 1.08, 1.0), clampf(delta * 6.0, 0.0, 1.0))
 
 
 func _update_shadow() -> void:
